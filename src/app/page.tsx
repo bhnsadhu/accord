@@ -51,7 +51,7 @@ export default async function Home() {
 
       {/* One fragrance, read closely. */}
       {dissect && (
-        <section className="site-frame mt-[var(--rule-gap)]">
+        <section className="site-frame">
           <div className="section-divider">
             <h2 className="text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
               Explore by note

@@ -6,6 +6,7 @@
 - Dropped the unused `cachedYears` wrapper. The bundled catalog snapshot still carries year counts; trimming it means regenerating the snapshot file, so it was left alone.
 - Checks: typecheck, lint, 124 unit tests, production build, and the catalog independence and a11y e2e specs.
 - Rules: every section rule (homepage, fragrance, house and perfumer pages, the footer) now sits midway between what is above and below it, using one shared `--rule-gap` (40px on phones, up to 56px on desktop) on both sides. Recommendations for you gets its own rule. Footer links are 26px tall instead of 18px.
+- Homepage hero: its grey background now runs down to the first rule instead of stopping short, so there is no lighter strip between them.
 - Accessibility: hero bottle and Discover bottle links now carry labels that contain their visible text, which clears the label-content-name-mismatch failures on the homepage and Discover.
 - Spacing: the strip used to fill the band between the homepage hero and "Explore by note". With it gone the first section below the hero sat 96px away on top of the hero's own padding, so it now uses 40px (mobile) and 56px (desktop). Discover needed no change.
 

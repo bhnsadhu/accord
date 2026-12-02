@@ -328,7 +328,7 @@ button { cursor: pointer; }
 .detail-bottle-missing { width: 100%; height: 300px; }
 
 /* Home: the actual bottles, arranged as an interactive fragrance shelf. */
-.signature-hero { position: relative; overflow: clip; padding-top: 30px; background: #e5e8ec; }
+.signature-hero { position: relative; overflow: clip; padding-top: 30px; padding-bottom: var(--rule-gap); background: #e5e8ec; }
 .signature-heading { position: relative; z-index: 5; max-width: var(--page-max); margin: auto; padding: 0 var(--page-gutter); display: grid; grid-template-columns: minmax(0, 1fr) 430px; align-items: center; gap: 32px; }
 .signature-heading h1 { font-size: clamp(46px, 5vw, 76px); font-weight: 450; line-height: 1.06; letter-spacing: -.055em; text-wrap: balance; }
 .signature-search { --signature-control-height: 54px; }

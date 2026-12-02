@@ -5,6 +5,7 @@
 - Removed `/releases` and its nav, Discover and Houses links. Everything it showed (newest, browse by year) is already in Discover through the year filter and Newest/Oldest sort, so it was a second path to the same catalog data. `/releases` and `/charts` now redirect to `/discover`.
 - Dropped the unused `cachedYears` wrapper. The bundled catalog snapshot still carries year counts; trimming it means regenerating the snapshot file, so it was left alone.
 - Checks: typecheck, lint, 124 unit tests, production build, and the catalog independence and a11y e2e specs.
+- Spacing: the strip used to fill the band between the homepage hero and "Explore by note". With it gone the first section below the hero sat 96px away on top of the hero's own padding, so it now uses 40px (mobile) and 56px (desktop). Discover needed no change.
 
 ## 2026-12-02: recently opened moves into quick find
 

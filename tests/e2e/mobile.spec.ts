@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("mobile: the bench fits, search works, and the tab bar navigates", async ({ page }) => {
+test("mobile: the home page fits, search works, and the tab bar navigates", async ({ page }) => {
   await page.goto("/");
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(page.viewportSize()!.width);

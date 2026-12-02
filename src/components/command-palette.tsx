@@ -5,10 +5,13 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowIcon, CloseIcon, SearchIcon } from "./icons";
+import { useAccord } from "@/lib/store";
 
 type Hit = { productId: string; slug: string; name: string; brand: string; wheel: string | null; concentration?: string | null; year?: number | null; bottleThumbnail?: string };
 // The four catalog examples shown in the approved search study. Not a ranking.
+// Once someone has opened fragrances, their most recent ones replace these.
 const STARTING_IDS = ["p14478", "p14483", "p14463", "p14470"];
+const RECENT_LIMIT = 5;
 const PaletteContext = createContext<{ open: (initial?: string) => void } | null>(null);
 
 export function usePalette() {
@@ -27,7 +30,11 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
   const statusId = useId();
   const [isOpen, setIsOpen] = useState(false);
   const [q, setQ] = useState("");
-  const [starters, setStarters] = useState<Hit[] | null>(null);
+  const { trail } = useAccord();
+  const recent = trail.length > 0;
+  const startKey = (recent ? trail.slice(0, RECENT_LIMIT) : STARTING_IDS).join(",");
+  const [startResponse, setStartResponse] = useState<{ key: string; items: Hit[] } | null>(null);
+  const starters = startResponse?.key === startKey ? startResponse.items : null;
   const [starterError, setStarterError] = useState(false);
   const [response, setResponse] = useState<{ query: string; items: Hit[]; error: boolean } | null>(null);
   const [active, setActive] = useState(0);
@@ -68,13 +75,13 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const url = query ? `/api/search?q=${encodeURIComponent(query)}` : `/api/fragrances?ids=${STARTING_IDS.join(",")}`;
+        const url = query ? `/api/search?q=${encodeURIComponent(query)}` : `/api/fragrances?ids=${startKey}`;
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error();
         const data = (await res.json()) as { items: Hit[] };
         if (controller.signal.aborted) return;
         if (query) setResponse({ query, items: data.items, error: false });
-        else setStarters(data.items);
+        else setStartResponse({ key: startKey, items: data.items });
         setActive(0);
       } catch {
         if (controller.signal.aborted) return;
@@ -83,7 +90,7 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
       }
     }, query ? 120 : 0);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [query, isOpen, starters]);
+  }, [query, isOpen, starters, startKey]);
 
   const current = response?.query === query;
   const shownHits = query ? (current ? response.items : []) : (starters ?? []);
@@ -132,7 +139,7 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
             </label>
           </div>
           <div className="quick-find-content" tabIndex={0} role="region" aria-label="Fragrance matches">
-            <p className="quick-find-caption">{query ? "Fragrances" : "A place to start"}</p>
+            <p className="quick-find-caption">{query ? "Fragrances" : recent ? "Recently opened" : "A place to start"}</p>
             <p id={statusId} role="status" className="quick-find-status" hidden={!message}>{message}</p>
             <ul id={listId} role="listbox" aria-label="Fragrance results" className="quick-find-results">
               {shownHits.map((hit, i) => (

@@ -71,3 +71,15 @@ test("a short touch viewport keeps search and close visible while results scroll
   await expect(dialog).not.toBeVisible();
   await context.close();
 });
+
+test("quick find opens recently opened fragrances first, most recent on top", async ({ page }) => {
+  await page.goto("/discover");
+  await page.evaluate(() => localStorage.setItem("accord:trail:v1", JSON.stringify(["p14470", "p14478"])));
+  await page.reload();
+  await page.getByRole("button", { name: "Find a fragrance", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Find a fragrance" });
+  await expect(dialog.getByText("Recently opened")).toBeVisible();
+  await expect(dialog.getByRole("option")).toHaveCount(3);
+  await expect(dialog.getByRole("option").nth(1)).toContainText("Lys 41");
+  await expect(page.getByRole("region", { name: "Recently opened" })).toHaveCount(0);
+});

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NoteFilter } from "@/components/note-filter";
-import { Bench } from "@/components/bench";
 import { ArchiveFilters, DiscoverResults } from "@/components/discover-results";
 import { bottleImage } from "@/lib/catalog/bottle-media";
 import { CloseIcon, SearchIcon } from "@/components/icons";
@@ -57,7 +56,6 @@ export default function DiscoverPage({ searchParams }: PageProps<"/discover">) {
     <PageShell className="archive-page">
       <PageTitle>Discover</PageTitle>
       <nav className="reference-wayfinding archive-learning-links" aria-label="Explore fragrance knowledge"><Link href="/brands">Browse houses</Link><Link href="/notes">Browse notes</Link><Link href="/perfumers">Perfumers</Link><Link href="/releases">Releases</Link><Link href="/learn">Fragrance guide</Link></nav>
-      <Bench />
       <Suspense fallback={<ResultsSkeleton />}>
         <Results searchParams={searchParams} />
       </Suspense>

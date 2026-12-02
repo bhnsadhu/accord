@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-12-02: recently opened moves into quick find
+
+- Removed the "On your bench" strip from the homepage and Discover. It showed tiny thumbnails without brands in a sideways-scrolling row, and on Discover it pushed results below the fold.
+- Quick find (search icon or Cmd/Ctrl K) now lists up to five recently opened fragrances, newest first, with bottle, brand and year, under "Recently opened". With no history it still shows the four starting examples.
+- Checks: typecheck, lint, 124 unit/integration tests, production build, and the quick find, mobile and home entry e2e specs (new test for recents).
+
 ## 2026-11-08: useful without community contributions
 
 - Reviewed external data access before removing dependent features. Added attributed editorial wear guidance for Santal 33 and Another 13 through the existing research manifest; both were applied locally and to production after identity and baseline checks.

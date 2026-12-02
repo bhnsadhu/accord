@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { bottleImage } from "@/lib/catalog/bottle-media";
 import { BottleThumbnail } from "@/components/bottle-thumbnail";
-import { Bench } from "@/components/bench";
 import { HomeBottles } from "@/components/home-bottles";
 import { NoteExplorer } from "@/components/note-explorer";
 import { FamilyExplorer } from "@/components/family-explorer";
@@ -49,8 +48,6 @@ export default async function Home() {
         </div>
         <HomeBottles fragrances={featured.map(f => ({ ...f, bottleImage: bottleImage(f.productId)?.path }))} />
       </section>
-
-      <div className="site-frame"><Bench /></div>
 
       {/* One fragrance, read closely. */}
       {dissect && (

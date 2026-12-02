@@ -51,7 +51,7 @@ export default async function Home() {
 
       {/* One fragrance, read closely. */}
       {dissect && (
-        <section className="site-frame mt-10 lg:mt-14">
+        <section className="site-frame mt-[var(--rule-gap)]">
           <div className="section-divider">
             <h2 className="text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
               Explore by note
@@ -95,7 +95,7 @@ export default async function Home() {
       )}
 
       {/* Start anywhere on the wheel, walking it in order. */}
-      <section className="site-frame mt-16 lg:mt-24">
+      <section className="site-frame mt-[var(--rule-gap)]">
         <div className="section-divider flex flex-wrap items-end justify-between gap-6">
           <h2 className="max-w-[18em] text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
             Explore by family
@@ -104,8 +104,8 @@ export default async function Home() {
         <FamilyExplorer fragrances={wheelTour} />
       </section>
 
-      <section className="site-frame mt-24 lg:mt-32">
-        <div className="flex flex-col items-start gap-6 pt-10 md:flex-row md:items-end md:justify-between">
+      <section className="site-frame mt-[var(--rule-gap)]">
+        <div className="section-divider flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
           <h2 className="max-w-[16em] text-[clamp(28px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.025em] text-balance">
             Recommendations for you
           </h2>

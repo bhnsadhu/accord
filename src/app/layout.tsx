@@ -62,18 +62,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 function Footer() {
   return (
-    <footer className="mt-24 border-t border-section-rule">
-      <div className="site-frame grid gap-6 py-10 text-sm text-ink-3 md:grid-cols-[1fr_auto]">
+    <footer className="mt-[var(--rule-gap)] border-t border-section-rule">
+      <div className="site-frame grid gap-6 py-[var(--rule-gap)] text-sm text-ink-3 md:grid-cols-[1fr_auto]">
         <div className="grid max-w-2xl gap-3 leading-relaxed">
           <p>
             Catalog: <span className="text-ink-2">doevent/perfume</span> · Scanning: <ScentLensLink />
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-3">
-          <li><Link href="/privacy" className="hover:text-ink">Privacy</Link></li>
-          <li><Link href="/learn" className="hover:text-ink">Fragrance guide</Link></li>
+          <li><Link href="/privacy" className="inline-block py-1 hover:text-ink">Privacy</Link></li>
+          <li><Link href="/learn" className="inline-block py-1 hover:text-ink">Fragrance guide</Link></li>
           <li>
-            <Link href="/how-it-works" className="hover:text-ink">
+            <Link href="/how-it-works" className="inline-block py-1 hover:text-ink">
               How it works
             </Link>
           </li>

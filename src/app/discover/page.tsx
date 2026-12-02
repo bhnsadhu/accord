@@ -55,7 +55,7 @@ export default function DiscoverPage({ searchParams }: PageProps<"/discover">) {
   return (
     <PageShell className="archive-page">
       <PageTitle>Discover</PageTitle>
-      <nav className="reference-wayfinding archive-learning-links" aria-label="Explore fragrance knowledge"><Link href="/brands">Browse houses</Link><Link href="/notes">Browse notes</Link><Link href="/perfumers">Perfumers</Link><Link href="/releases">Releases</Link><Link href="/learn">Fragrance guide</Link></nav>
+      <nav className="reference-wayfinding archive-learning-links" aria-label="Explore fragrance knowledge"><Link href="/brands">Browse houses</Link><Link href="/notes">Browse notes</Link><Link href="/perfumers">Perfumers</Link><Link href="/learn">Fragrance guide</Link></nav>
       <Suspense fallback={<ResultsSkeleton />}>
         <Results searchParams={searchParams} />
       </Suspense>

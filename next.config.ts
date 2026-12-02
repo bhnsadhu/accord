@@ -4,7 +4,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   outputFileTracingIncludes: { "/*": ["./data/catalog/snapshot.json.gz"] },
   redirects() {
-    return [{ source: "/charts", destination: "/releases", permanent: true }];
+    // Releases was retired on 2026-12-02; Discover sorts and filters by year instead.
+    return [
+      { source: "/releases", destination: "/discover", permanent: true },
+      { source: "/charts", destination: "/discover", permanent: true },
+    ];
   },
   headers() {
     // Inline scripts/styles are required by Next's cached server-rendered shell.

@@ -30,7 +30,7 @@ test("discovery and quick find expose catalog facts without public ratings", asy
   for (const item of result.items) expect(item).not.toHaveProperty("rating");
 });
 
-test("houses, perfumers and releases remain useful without member activity", async ({ page }) => {
+test("houses and perfumers remain useful without member activity", async ({ page }) => {
   await page.goto(santal);
   await page.getByRole("link", { name: "Frank Voelkl", exact: true }).first().click();
   await expect(page).toHaveURL(/\/perfumers\/frank-voelkl$/);
@@ -38,16 +38,16 @@ test("houses, perfumers and releases remain useful without member activity", asy
   await page.goto("/brands/le-labo");
   await expect(page.getByRole("heading", { name: /The full line/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Member favourites" })).toHaveCount(0);
-  await page.goto("/charts");
-  await expect(page).toHaveURL(/\/releases$/);
-  await expect(page.getByRole("heading", { name: "Fragrance releases", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Newest in the catalog" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Browse by release year" })).toBeVisible();
-  await expect(page.getByText(/Top rated|Most reviewed|Most owned|Most wanted|Latest reviews/)).toHaveCount(0);
-  const year = page.locator(".chip-links a").first();
-  const href = await year.getAttribute("href");
-  await year.click();
-  await expect(page).toHaveURL(new RegExp(href!.replace("?", "\\?") + "$"));
+  await expect(page.getByRole("link", { name: "Releases" })).toHaveCount(0);
+});
+
+test("retired Releases and Charts URLs land on Discover, which still browses by year", async ({ page }) => {
+  for (const path of ["/releases", "/charts"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/discover$/);
+  }
+  await expect(page.getByRole("link", { name: "Releases" })).toHaveCount(0);
+  await page.goto("/discover?sort=newest");
   await expect(page.locator(".archive-choice").first()).toBeVisible();
 });
 

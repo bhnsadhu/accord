@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-12-02: Releases page retired
+
+- Removed `/releases` and its nav, Discover and Houses links. Everything it showed (newest, browse by year) is already in Discover through the year filter and Newest/Oldest sort, so it was a second path to the same catalog data. `/releases` and `/charts` now redirect to `/discover`.
+- Dropped the unused `cachedYears` wrapper. The bundled catalog snapshot still carries year counts; trimming it means regenerating the snapshot file, so it was left alone.
+- Checks: typecheck, lint, 124 unit tests, production build, and the catalog independence and a11y e2e specs.
+
 ## 2026-12-02: recently opened moves into quick find
 
 - Removed the "On your bench" strip from the homepage and Discover. It showed tiny thumbnails without brands in a sideways-scrolling row, and on Discover it pushed results below the fold.

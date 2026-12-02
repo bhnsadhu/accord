@@ -45,7 +45,7 @@ Catalog reads go through `"use cache"` wrappers (`src/lib/catalog/cached.ts`) wi
 
 ## Independent catalog discovery
 
-Public community routes, contribution actions and cached aggregate readers were removed on 2026-11-08. Detail, Discover, quick find, house and release pages read only catalog data. Collection ratings are personal recommendation inputs and no longer drive public numbers or sort order. `/charts` redirects to `/releases`; member URLs return 404. The retired catalog-request POST returns 410 without accepting data.
+Public community routes, contribution actions and cached aggregate readers were removed on 2026-11-08. Detail, Discover, quick find and house pages read only catalog data. Collection ratings are personal recommendation inputs and no longer drive public numbers or sort order. `/charts` and `/releases` redirect to `/discover`; member URLs return 404. The retired catalog-request POST returns 410 without accepting data.
 
 The legacy community tables, maintenance code and retention tests remain so this change does not drop stored data. Account deletion still cascades to those rows. No public route imports `src/lib/community`. Wear guidance is reviewed, attributed research imported with the catalog, with no live API dependency; sections without supported guidance are omitted.
 

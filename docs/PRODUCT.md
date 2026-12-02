@@ -8,7 +8,7 @@ Product truth lives in [/PRODUCT.md](../PRODUCT.md). This page covers journeys, 
 2. **Profile (optional).** `/profile`: favourites by search, notes to like and avoid, accord families, catalog families, worn-as. Everything optional.
 3. **Browse and search.** `/discover`: fuzzy name/brand search, filters, strip list; ⌘K palette anywhere; a trail of recently opened strips.
 4. **Inspect.** `/fragrance/[slug]`: facts, private shelf and rating controls, an accord profile estimated from the notes, sourced notes and wear guidance where available, editions, similar fragrances, more from the house, sources.
-4b. **Browse the reference.** `/brands` and `/brands/[slug]` (family mix, signature notes, perfumers, the full line by year), `/perfumers`, `/releases` (newest catalog releases and release-year browsing). The old `/charts` URL redirects to `/releases`.
+4b. **Browse the reference.** `/brands` and `/brands/[slug]` (family mix, signature notes, perfumers, the full line by year), `/perfumers`. Release years are browsed through Discover (year filter and Newest/Oldest sort); the old `/releases` and `/charts` URLs redirect to `/discover`.
 5. **Recommendations.** `/for-you`: ranked with reasons; "Want to try" and "Tried it, not for me" feed back immediately and re-rank.
 6. **Collect.** `/collection`: owned, tried, wishlist, favourites; ratings; a summary of accord families and recurring notes.
 7. **Scan.** `/scan`: photo → identified fragrance with honest confidence, or "Not sure" with candidates, tips and a search fallback.

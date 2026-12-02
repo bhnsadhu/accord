@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { similarFragrances } from "@/lib/reco/service";
-import { brandOverview, catalogCoverage, facetCounts, getEditions, getFragrance, getFragrancesByIds, getNote, listBrands, listNotes, listPerfumers, noteFamilyStats, searchFragrances, yearCounts, type SearchParams } from "./queries";
+import { brandOverview, catalogCoverage, facetCounts, getEditions, getFragrance, getFragrancesByIds, getNote, listBrands, listNotes, listPerfumers, noteFamilyStats, searchFragrances, type SearchParams } from "./queries";
 import { withBottleThumbnail } from "./bottle-media";
 import { accordProfile } from "./accord-profile";
 
@@ -188,9 +188,3 @@ export async function cachedPerfumers() {
   return listPerfumers();
 }
 
-export async function cachedYears() {
-  "use cache";
-  cacheLife("weeks");
-  cacheTag("catalog");
-  return yearCounts();
-}

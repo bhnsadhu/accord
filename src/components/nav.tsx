@@ -17,7 +17,6 @@ const LINKS = [
 /** Reference directories: on desktop beside the main sections, on phones reached from Discover. */
 const DIRECTORIES = [
   { href: "/brands", label: "Houses" },
-  { href: "/releases", label: "Releases" },
 ];
 
 export function Nav() {

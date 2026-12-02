@@ -15,6 +15,6 @@ export function BottleThumbnail({ fragrance, className = "", src, eager = false 
   return <span className={`bottle-thumbnail ${className}`} aria-hidden="true">
     {source && source !== failedSource
       ? <Image src={source} alt="" width={300} height={400} unoptimized loading={eager ? "eager" : "lazy"} onError={() => setFailedSource(source)} />
-      : <span className="bottle-thumbnail-missing">Photo<br />not listed</span>}
+      : <span className="bottle-thumbnail-missing">Photo{" "}<br />not listed</span>}
   </span>;
 }

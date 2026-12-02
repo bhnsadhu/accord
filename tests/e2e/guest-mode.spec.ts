@@ -8,7 +8,7 @@ test("search, sourced details and comparison work with the database offline", as
   const failures: string[] = [];
   page.on("pageerror", error => failures.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "View Santal 33 by Le Labo" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View Santal 33 Le Labo" })).toBeVisible();
   await page.getByRole("searchbox", { name: "Search fragrances" }).first().fill("santal 33");
   await page.keyboard.press("Enter");
   await page.getByRole("link", { name: "View fragrance: Santal 33 by Le Labo", exact: true }).click();

@@ -210,7 +210,7 @@ export function DiscoverResults({ fragrances }: { fragrances: (FragranceSummary 
       <aside id={previewId} className="archive-preview" aria-labelledby={titleId}>
         <div className="archive-preview-content">
           <header className="archive-preview-heading selection-change" key={`heading-${selected.productId}`}>
-            <Link href={detailHref} className="archive-bottle" aria-label={`View ${selected.name}`}><BottleThumbnail fragrance={selected} src={selected.bottleImage} /></Link>
+            <Link href={detailHref} className="archive-bottle" aria-label={selected.bottleImage ?? selected.bottleThumbnail ? `View ${selected.name}` : `View ${selected.name}, Photo not listed`}><BottleThumbnail fragrance={selected} src={selected.bottleImage} /></Link>
             <h2 id={titleId}>{selected.name}</h2>
             <p>{selected.brand}</p>
           </header>

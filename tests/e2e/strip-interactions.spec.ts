@@ -10,7 +10,7 @@ test("home: a bottle opens its fragrance directly", async ({ page }) => {
   await page.goto("/");
   const bottles = page.getByRole("list", { name: "Signature fragrances" });
   await expect(bottles.getByRole("link")).toHaveCount(6);
-  const mostWanted = bottles.getByRole("link", { name: "View The Most Wanted by Azzaro" });
+  const mostWanted = bottles.getByRole("link", { name: "View The Most Wanted Azzaro" });
   await expect(mostWanted).toHaveAttribute("href", "/fragrance/azzaro-the-most-wanted-p03345");
   await mostWanted.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Most Wanted");
@@ -18,7 +18,7 @@ test("home: a bottle opens its fragrance directly", async ({ page }) => {
 
 test("home: a bottle can be opened with the keyboard", async ({ page }) => {
   await page.goto("/");
-  const santal = page.getByRole("link", { name: "View Santal 33 by Le Labo" });
+  const santal = page.getByRole("link", { name: "View Santal 33 Le Labo" });
   await santal.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Santal 33");

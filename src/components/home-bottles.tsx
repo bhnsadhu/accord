@@ -12,12 +12,12 @@ export function HomeBottles({ fragrances }: { fragrances: (FragranceSummary & { 
         <Link
           className="hero-bottle"
           href={`/fragrance/${fragrance.slug}`}
-          aria-label={`View ${fragrance.name} by ${fragrance.brand}`}
+          aria-label={`View ${homeBottleName(fragrance)} ${fragrance.brand}`}
           style={{ "--intro-delay": `${i * 40}ms` } as CSSProperties}
         >
           <BottleThumbnail fragrance={fragrance} src={fragrance.bottleImage} eager />
           <span className="hero-bottle-caption">
-            <span className="hero-bottle-name">{homeBottleName(fragrance)}</span>
+            <span className="hero-bottle-name">{homeBottleName(fragrance)}</span>{" "}
             <span className="hero-bottle-brand">{fragrance.brand}</span>
           </span>
         </Link>

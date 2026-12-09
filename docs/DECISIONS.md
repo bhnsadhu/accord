@@ -4,6 +4,7 @@
 
 | Date | Decision | Notes |
 |---|---|---|
+| 2026-12-09 | Visual theme follows beacons.ai, adapted to Accord; homepage cut to what the product does | Owner request in chat. Supersedes the Blotter look (Schibsted Grotesk, square paper strips). Keeps the fixed family hues and the no fake data rule; the hero card shows real catalog data. |
 | 2026-10-30 | Creative direction: "What if Linear built Accord", Apple-level craft, original identity | From the master brief |
 | 2026-10-30 | Homepage first viewport wins over **fragrance enthusiasts first**; recruiters judge it as a real product | Engineering story lives in README/docs |
 | 2026-10-30 | PRODUCT.md product truth approved as written | |

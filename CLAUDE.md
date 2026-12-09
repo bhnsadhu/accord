@@ -20,8 +20,8 @@ Read `docs/PROGRESS.md` first for current state and next actions.
 - No secrets in git. `.env` is local only; `.env.example` lists names.
 - Design: final colors/fonts/logo/layouts/motion need Bhanu's approval (see docs/DESIGN.md, docs/DECISIONS.md). Scaffolding UI is temporary.
 
-## Approved visual world: Blotter
-Fragrances are smelling strips on a neutral evaluation bench; one fixed stain hue per Edwards wheel family (`src/lib/hues.ts`); Schibsted Grotesk + Geist Mono (numbers/ids only); light only. Every list uses the strip module (`src/components/strip.tsx`). Homepage contract: `.impeccable/surfaces/src-app-page-tsx.md`. Unconfirmed scan candidates are ghost (unstained, dashed) strips.
+## Visual theme (approved 2026-12-09)
+Bright and direct, after beacons.ai but Accord's own: Onest headings, Inter text, Geist Mono for numbers; lavender-grey page (`bench`), white rounded cards, black pill buttons and fields, floating pill nav, rose-to-violet `.text-gradient` on a few heading words only. One fixed hue per Edwards wheel family (`src/lib/hues.ts`). Light only. Theme layer lives at the end of `src/app/globals.css`. Homepage: hero search, How it works, classics, families, one call to action. Unconfirmed scan candidates still never look confirmed.
 
 ## Creative direction (approved, high level)
 "What if Linear's product team built the best fragrance discovery platform?" Clarity, precision, speed, restraint, strong hierarchy, high-quality motion, Apple-level craft. Original identity; no copying Linear/Apple; no generic AI-dashboard styling, random glass, gratuitous gradients.

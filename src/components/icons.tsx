@@ -90,12 +90,13 @@ export function ArrowIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Placeholder mark (pending approval): a strip with a stained tip. */
+/** Three notes blending into one accord. */
 export function AccordMark(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg width="16" height="24" viewBox="0 0 18 26" aria-hidden="true" {...props}>
-      <path d="M9 1 17 6v19H1V6z" fill="#fbfbf8" stroke="#1c1e1d" strokeWidth="1.4" />
-      <path d="M1.7 6.5 9 2l7.3 4.5V11H1.7z" fill="#a8693f" />
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" {...props}>
+      <circle cx="9" cy="9.5" r="7.5" fill="#ee4985" />
+      <circle cx="17" cy="9.5" r="7.5" fill="#7966f8" style={{ mixBlendMode: "multiply" }} />
+      <circle cx="13" cy="17" r="7.5" fill="#ffb37a" style={{ mixBlendMode: "multiply" }} />
     </svg>
   );
 }

@@ -1,40 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("a note reveals real connections, closes, and opens its catalog filter", async ({ page }) => {
+test("the homepage says what Accord does and its family chips open filtered results", async ({ page }) => {
   await page.goto("/");
-  const sandalwood = page.getByRole("button", { name: "Sandalwood", exact: true });
-  await sandalwood.focus();
-  await page.keyboard.press("Enter");
-  await expect(sandalwood).toHaveAttribute("aria-expanded", "true");
-  const connections = page.getByRole("region", { name: "Sandalwood connections" });
-  await expect(connections.getByRole("listitem")).toHaveCount(3);
-  await expect(connections).toContainText("fragrances list sandalwood");
-  await page.keyboard.press("Enter");
-  await expect(sandalwood).toHaveAttribute("aria-expanded", "false");
-  await expect(sandalwood).toBeFocused();
-  await page.getByRole("button", { name: "Amber", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Amber connections" })).toBeVisible();
-  await page.getByRole("link", { name: "Explore the note", exact: true }).click();
-  await expect(page).toHaveURL(/\/discover\?note=amber$/);
-  await expect(page.getByRole("link", { name: "Remove filter: with Amber" })).toBeVisible();
-});
-
-test("family bottles disclose one at a time and still work without JavaScript", async ({ browser, baseURL }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
-  await page.goto("/");
-  const families = page.locator(".family-disclosure");
-  const first = families.nth(0);
-  const second = families.nth(1);
-  await first.locator("summary").focus();
-  await page.keyboard.press("Enter");
-  await expect(first).toHaveAttribute("open", "");
-  await expect(first.getByRole("link", { name: "View fragrance" })).toBeVisible();
-  await second.locator("summary").click();
-  await expect(second).toHaveAttribute("open", "");
-  await expect(first).not.toHaveAttribute("open");
-  await second.getByRole("link", { name: /^Explore / }).click();
-  await expect(page).toHaveURL(/\/discover\?wheel=/);
-  await page.close();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find your next fragrance.");
+  await expect(page.getByRole("heading", { name: "How it works" })).toBeVisible();
+  await page.getByRole("link", { name: "Woody Amber", exact: true }).click();
+  await expect(page).toHaveURL(/\/discover\?wheel=Woody(%20|\+)Amber$/);
+  await expect(page.getByRole("link", { name: "Remove filter: Woody Amber" })).toBeVisible();
 });
 
 test("scan entry opens the scanner and its frame preserves upload and error recovery", async ({ page }) => {

@@ -87,7 +87,7 @@ export function ProfileBuilder({ notes, wheels, families }: { notes: Note[]; whe
       </Step>
 
       <Step title="Worn as" hint="Unisex fragrances are always included.">
-        <div className="inline-flex bg-bench-deep p-1" style={{ borderRadius: 6 }} role="radiogroup" aria-label="Worn as">
+        <div className="inline-flex bg-bench-deep p-1" style={{ borderRadius: 999 }} role="radiogroup" aria-label="Worn as">
           {(["any", "feminine", "masculine"] as const).map((g) => (
             <button
               key={g}
@@ -96,7 +96,7 @@ export function ProfileBuilder({ notes, wheels, families }: { notes: Note[]; whe
               aria-checked={draft.gender === g}
               onClick={() => setDraft((d) => ({ ...d, gender: g }))}
               className="min-h-11 px-2 text-[15px] capitalize text-ink-2 aria-checked:bg-paper aria-checked:font-medium aria-checked:text-ink aria-checked:shadow-[var(--shadow-paper)] sm:px-4"
-              style={{ borderRadius: 4 }}
+              style={{ borderRadius: 999 }}
             >
               {g === "any" ? "Anything" : g}
             </button>
@@ -114,7 +114,7 @@ export function ProfileBuilder({ notes, wheels, families }: { notes: Note[]; whe
           onClick={save}
           disabled={saving}
           className="inline-flex min-h-[52px] w-full min-w-0 max-w-full items-center justify-center gap-2 bg-ink px-6 py-3 font-medium text-paper transition-[background-color] hover:bg-ink-2 disabled:opacity-60 sm:w-auto"
-          style={{ borderRadius: 4 }}
+          style={{ borderRadius: 999 }}
         >
           <span>{saving ? "Saving…" : "Save and see recommendations"}</span> <ArrowIcon className="shrink-0" />
         </button>
@@ -146,7 +146,7 @@ function Chip({ on, onClick, children, tone }: { on: boolean; onClick: () => voi
             : "border-ink bg-ink text-paper"
           : "border-rule bg-paper text-ink hover:border-ink-3"
       }`}
-      style={{ borderRadius: 2 }}
+      style={{ borderRadius: 999 }}
     >
       {children}
     </button>
@@ -161,7 +161,7 @@ function NotePicker({ notes, selected, onToggle, tone }: { notes: Note[]; select
   const byKey = new Map(notes.map((n) => [n.key, n]));
   return (
     <div>
-      <label className="flex h-11 max-w-sm items-center gap-2 bg-paper px-3 shadow-[var(--shadow-paper)]" style={{ borderRadius: 4 }}>
+      <label className="flex h-11 max-w-sm items-center gap-2 bg-paper px-3 shadow-[var(--shadow-paper)]" style={{ borderRadius: 999 }}>
         <SearchIcon className="text-ink-3" />
         <input
           value={query}
@@ -205,7 +205,7 @@ function FavouriteSearch({ onAdd, exclude }: { onAdd: (hit: Hit) => void; exclud
   }, [q]);
   return (
     <div className="max-w-xl">
-      <label className="flex h-12 items-center gap-2 bg-paper px-3 shadow-[var(--shadow-paper)]" style={{ borderRadius: 4 }}>
+      <label className="flex h-12 items-center gap-2 bg-paper px-3 shadow-[var(--shadow-paper)]" style={{ borderRadius: 999 }}>
         <SearchIcon className="text-ink-3" />
         <input
           value={q}
@@ -216,7 +216,7 @@ function FavouriteSearch({ onAdd, exclude }: { onAdd: (hit: Hit) => void; exclud
         />
       </label>
       {q.trim() && hits.length > 0 && (
-        <ul className="mt-1 bg-paper py-1 shadow-[var(--shadow-paper)]" style={{ borderRadius: 4 }}>
+        <ul className="mt-1 bg-paper py-1 shadow-[var(--shadow-paper)]" style={{ borderRadius: 16 }}>
           {hits
             .filter((h) => !exclude.has(h.productId))
             .map((h) => (

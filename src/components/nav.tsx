@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useAccord } from "@/lib/store";
 import { usePalette } from "./command-palette";
-import { GitHubIcon, SearchIcon } from "./icons";
+import { AccordMark, GitHubIcon, SearchIcon } from "./icons";
 
 const LINKS = [
   { href: "/discover", label: "Discover" },
@@ -14,53 +13,44 @@ const LINKS = [
   { href: "/scan", label: "Scan" },
 ];
 
-/** Reference directories: on desktop beside the main sections, on phones reached from Discover. */
-const DIRECTORIES = [
-  { href: "/brands", label: "Houses" },
-];
-
 export function Nav() {
   const pathname = usePathname();
   const { account, ready, accountsAvailable } = useAccord();
   const palette = usePalette();
 
   return (
-    <header className="relative z-20">
-      <nav aria-label="Main" className="accord-navigation site-frame flex items-center">
-        <Link href="/" className="accord-wordmark flex items-center gap-2.5 text-[21px] font-bold tracking-[-0.03em]">
-          <Image src="/brand/accord-wordmark.svg" alt="Accord" width={111} height={30} unoptimized />
+    <header className="site-header">
+      <nav aria-label="Main" className="accord-navigation mx-auto flex items-center">
+        <Link href="/" className="accord-wordmark">
+          <AccordMark className="accord-wordmark-mark" />
+          Accord
         </Link>
-        <ul className="desktop-sections hidden items-center gap-7 pl-6 text-[15px] md:flex">
-          {[...LINKS.slice(0, 1), ...DIRECTORIES, ...LINKS.slice(1)].map((l) => {
+        <ul className="desktop-sections hidden items-center md:flex">
+          {LINKS.map((l) => {
             const current = pathname === l.href || pathname.startsWith(`${l.href}/`);
             return (
               <li key={l.href}>
-                <Link
-                  href={l.href}
-                  aria-current={current ? "page" : undefined}
-                  className="text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-ink"
-                >
+                <Link href={l.href} aria-current={current ? "page" : undefined} className="transition-colors">
                   {l.label}
                 </Link>
               </li>
             );
           })}
         </ul>
-        <div className="ml-auto flex items-center gap-3 text-[15px]">
+        <div className="flex items-center gap-2">
           <a
             href="https://github.com/bhnsadhu/accord"
             target="_blank"
             rel="noreferrer"
-            className="flex h-9 items-center gap-2 px-2 text-ink-2 transition-colors hover:text-ink"
+            className="hidden h-11 w-11 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-bench hover:text-ink sm:flex"
           >
             <GitHubIcon />
-            <span className="hidden lg:inline">Repository</span>
-            <span className="sr-only lg:hidden">Repository on GitHub</span>
+            <span className="sr-only">Repository on GitHub</span>
           </a>
           <button
             type="button"
             onClick={() => palette.open()}
-            className="flex h-9 items-center gap-2 px-2 text-ink-2 transition-colors hover:text-ink"
+            className="flex h-11 items-center gap-2 rounded-full px-3 text-ink-2 transition-colors hover:bg-bench hover:text-ink"
             aria-keyshortcuts="Meta+K Control+K"
           >
             <SearchIcon />
@@ -70,18 +60,18 @@ export function Nav() {
             </kbd>
           </button>
           {!ready ? (
-            <span className="h-9 w-20" aria-hidden />
+            <span className="h-11 w-24" aria-hidden />
           ) : account ? (
-            <Link href="/account" className="max-w-40 truncate text-ink hover:underline">
+            <Link href="/account" className="max-w-40 truncate px-3 text-ink hover:text-ink-2">
               {account.name}
             </Link>
           ) : (
             <>
-              {accountsAvailable && <Link href="/sign-in" className="hidden text-ink hover:underline sm:inline">
+              {accountsAvailable && <Link href="/sign-in" className="hidden px-3 text-ink hover:text-ink-2 sm:inline">
                 Sign in
               </Link>}
-              <Link href="/profile" className="border border-ink px-3.5 py-1.5 transition-colors hover:bg-ink hover:text-paper" style={{ borderRadius: 4 }}>
-                Your taste
+              <Link href="/profile" className="nav-cta">
+                Get picks
               </Link>
             </>
           )}

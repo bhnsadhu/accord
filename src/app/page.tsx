@@ -1,121 +1,135 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { bottleImage } from "@/lib/catalog/bottle-media";
 import { BottleThumbnail } from "@/components/bottle-thumbnail";
 import { HomeBottles } from "@/components/home-bottles";
-import { NoteExplorer } from "@/components/note-explorer";
-import { FamilyExplorer } from "@/components/family-explorer";
 import { ArrowIcon, CameraIcon, SearchIcon } from "@/components/icons";
-import { cachedArchetypes, cachedFragrance, cachedFragrancesByIds, cachedSearch, cachedSimilar } from "@/lib/catalog/cached";
-import { WHEEL_ORDER } from "@/lib/hues";
+import { cachedFragrance, cachedFragrancesByIds, cachedSearch, cachedSimilar } from "@/lib/catalog/cached";
+import { hueFor, WHEEL_ORDER } from "@/lib/hues";
 import { HOME_BOTTLE_IDS } from "@/lib/home-bottles";
 
-const DISSECT = "p14487"; // Le Labo Santal 33
+const EXAMPLE = "p14487"; // Le Labo Santal 33
+
+const hue = (wheel: string | null | undefined) => ({ "--hue": hueFor(wheel) }) as CSSProperties;
+
 export default async function Home() {
-  const [featured, dissect, similar, tour] = await Promise.all([
+  const [featured, example, similar, catalog] = await Promise.all([
     cachedFragrancesByIds(HOME_BOTTLE_IDS),
-    cachedFragrance(DISSECT),
-    cachedSimilar(DISSECT, 24),
-    cachedArchetypes(),
+    cachedFragrance(EXAMPLE),
+    cachedSimilar(EXAMPLE, 3),
+    cachedSearch({ pageSize: 1 }),
   ]);
-  const wheelTour = [...tour].sort((a, b) => WHEEL_ORDER.indexOf(a.wheel ?? "") - WHEEL_ORDER.indexOf(b.wheel ?? ""));
-  const noteConnections = dissect ? await Promise.all(dissect.notes.map(async (label, i) => {
-    const key = dissect.noteKeys[i];
-    const result = await cachedSearch({ notes: [key], pageSize: 4 });
-    const related = similar.filter(s => s.sharedNotes.includes(label)).map(s => s.fragrance);
-    const candidates = [...related, ...result.items].filter(f => f.productId !== dissect.productId);
-    const unique = [...new Map(candidates.map(f => [f.productId, f])).values()];
-    return { key, label, total: result.total, fragrances: unique.slice(0, 3) };
-  })) : [];
+  const closest = similar[0];
+  // Round down so the claim stays true as the catalog changes.
+  const count = `${(Math.floor(catalog.total / 1000) * 1000).toLocaleString("en-US")}+`;
 
   return (
     <>
-      <section className="signature-hero" aria-labelledby="signature-heading">
-        <div className="signature-heading">
+      <section className="home-hero" aria-labelledby="home-heading">
+        <div className="site-frame home-hero-grid">
           <div>
-            <h1 id="signature-heading">Know the bottle. Find the next one.</h1>
-          </div>
-          <div className="signature-search">
-            <form action="/discover" role="search">
-              <label><SearchIcon /><input type="search" name="q" placeholder="Search fragrances or brands" aria-label="Search fragrances" /></label>
-              <button type="submit" className="bench-button">Explore <ArrowIcon /></button>
+            <p className="home-kicker"><i aria-hidden />Free · {count} fragrances</p>
+            <h1 id="home-heading">Find your <span className="text-gradient">next fragrance.</span></h1>
+            <p className="home-lead">
+              Search any perfume, see what it smells like, and get picks matched to your taste.
+            </p>
+            <form action="/discover" role="search" className="home-search">
+              <label>
+                <SearchIcon />
+                <input type="search" name="q" placeholder="Search a perfume or brand" aria-label="Search fragrances" />
+              </label>
+              <button type="submit">Search <ArrowIcon /></button>
             </form>
-            <Link href="/scan" className="signature-scan">
-              <CameraIcon className="signature-scan-camera" />
-              <span><strong>Scan a bottle</strong></span>
-              <ArrowIcon className="signature-scan-arrow" />
+            <Link href="/scan" className="home-scan">
+              <CameraIcon />
+              Scan a bottle
             </Link>
           </div>
-        </div>
-        <HomeBottles fragrances={featured.map(f => ({ ...f, bottleImage: bottleImage(f.productId)?.path }))} />
-      </section>
 
-      {/* One fragrance, read closely. */}
-      {dissect && (
-        <section className="site-frame">
-          <div className="section-divider">
-            <h2 className="text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
-              Explore by note
-            </h2>
-          </div>
-
-          <article className="mt-12">
-            <div className="fragrance-feature">
-              <BottleThumbnail fragrance={dissect} src={bottleImage(dissect.productId)?.path} />
-              <div className="min-w-0">
-                <p className="text-sm text-ink-3">{dissect.brand}</p>
-                <h3 className="text-[clamp(28px,3vw,40px)] font-semibold leading-tight tracking-[-0.025em]">
-                  <Link href={`/fragrance/${dissect.slug}`} className="hover:underline">
-                    {dissect.name}
-                  </Link>
-                </h3>
-              </div>
+          {example && (
+            <div className="home-demo">
+              <article className="home-demo-card" aria-label={`Example: ${example.name}`}>
+                <BottleThumbnail fragrance={example} src={bottleImage(example.productId)?.path} eager />
+                <p className="home-demo-brand">{example.brand}</p>
+                <h2 className="home-demo-name">
+                  <Link href={`/fragrance/${example.slug}`}>{example.name}</Link>
+                </h2>
+                <p className="home-demo-label">Smells of</p>
+                <ul className="home-chips">
+                  {example.notes.slice(0, 6).map((note) => <li key={note} className="home-chip">{note}</li>)}
+                </ul>
+              </article>
+              {closest && (
+                <Link href={`/fragrance/${closest.fragrance.slug}`} className="home-demo-float home-demo-float--left">
+                  <BottleThumbnail fragrance={closest.fragrance} src={bottleImage(closest.fragrance.productId)?.path} />
+                  <span>
+                    <small>Smells close to it</small>
+                    <strong>{closest.fragrance.name}</strong>
+                    <span>Shares {closest.sharedNotes.slice(0, 2).join(", ").toLowerCase()}</span>
+                  </span>
+                </Link>
+              )}
+              {example.wheel && (
+                <Link href={`/discover?wheel=${encodeURIComponent(example.wheel)}`} className="home-demo-float home-demo-float--right" style={hue(example.wheel)}>
+                  <span className="home-chip"><i aria-hidden />Family</span>
+                  <span><strong>{example.wheel}</strong></span>
+                </Link>
+              )}
             </div>
-          </article>
-
-          <NoteExplorer connections={noteConnections} />
-
-          <div className="mt-12 lg:pl-6">
-            <p className="text-[13px] text-ink-3">Smells closest to</p>
-            <ul className="mt-3 grid min-w-0 gap-3">
-              {similar.slice(0, 3).map((s) => (
-                <li
-                  key={s.fragrance.productId}
-                  className="flex min-w-0 flex-col gap-1 bg-bench py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                >
-                  <Link href={`/fragrance/${s.fragrance.slug}`} className="min-w-0 truncate hover:underline">
-                    <span className="font-medium">{s.fragrance.name}</span>
-                    <span className="text-ink-3"> · {s.fragrance.brand}</span>
-                  </Link>
-                  <span className="text-sm text-ink-2 sm:shrink-0">shares {s.sharedNotes.slice(0, 3).join(", ").toLowerCase()}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* Start anywhere on the wheel, walking it in order. */}
-      <section className="site-frame mt-[var(--rule-gap)]">
-        <div className="section-divider flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-[18em] text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
-            Explore by family
-          </h2>
+          )}
         </div>
-        <FamilyExplorer fragrances={wheelTour} />
       </section>
 
-      <section className="site-frame mt-[var(--rule-gap)]">
-        <div className="section-divider flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-[16em] text-[clamp(28px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.025em] text-balance">
-            Recommendations for you
-          </h2>
-          <Link
-            href="/profile"
-            className="inline-flex h-[52px] items-center gap-2 bg-ink px-6 font-medium text-paper transition-[background-color] hover:bg-ink-2"
-            style={{ borderRadius: 4 }}
-          >
-            Build your profile <ArrowIcon />
-          </Link>
+      <section className="site-frame home-section" aria-labelledby="how-heading">
+        <h2 id="how-heading" className="home-section-heading">How it works</h2>
+        <ol className="home-steps">
+          <li className="home-step">
+            <span className="home-step-number" aria-hidden>1</span>
+            <h3>Look it up</h3>
+            <p>Type any perfume or brand, or take a photo of the bottle and we&rsquo;ll try to name it.</p>
+            <Link href="/discover">Search the catalog <ArrowIcon /></Link>
+          </li>
+          <li className="home-step">
+            <span className="home-step-number" aria-hidden>2</span>
+            <h3>See how it smells</h3>
+            <p>Every fragrance lists its notes, its family and the perfumes that smell closest to it.</p>
+            {example && <Link href={`/fragrance/${example.slug}`}>See an example <ArrowIcon /></Link>}
+          </li>
+          <li className="home-step">
+            <span className="home-step-number" aria-hidden>3</span>
+            <h3>Get picks for you</h3>
+            <p>Name a few perfumes you like. Each pick tells you why it fits.</p>
+            <Link href="/profile">Get picks <ArrowIcon /></Link>
+          </li>
+        </ol>
+      </section>
+
+      <section className="site-frame home-section" aria-labelledby="shelf-heading">
+        <h2 id="shelf-heading" className="home-section-heading">Start with a classic</h2>
+        <div className="home-shelf">
+          <HomeBottles fragrances={featured.map(f => ({ ...f, bottleImage: bottleImage(f.productId)?.path }))} />
+        </div>
+      </section>
+
+      <section className="site-frame home-section" aria-labelledby="family-heading">
+        <h2 id="family-heading" className="home-section-heading is-centered">Or browse by family</h2>
+        <p className="home-section-lead is-centered">Every perfume belongs to a scent family. Pick the one that sounds like you.</p>
+        <ul className="home-families">
+          {WHEEL_ORDER.map((wheel) => (
+            <li key={wheel}>
+              <Link href={`/discover?wheel=${encodeURIComponent(wheel)}`} style={hue(wheel)}>
+                <i aria-hidden />{wheel}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="site-frame" aria-labelledby="cta-heading">
+        <div className="home-cta">
+          <h2 id="cta-heading">Not sure what you like? <span className="text-gradient">Get picks in a minute.</span></h2>
+          <p>Add a few perfumes or notes you enjoy. Accord finds others that share them and shows why. No account needed.</p>
+          <Link href="/profile">Build your taste <ArrowIcon /></Link>
         </div>
       </section>
     </>

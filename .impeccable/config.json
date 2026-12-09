@@ -20,6 +20,15 @@
         "value": "albert sans",
         "createdAt": "2026-10-30T07:55:50.971Z",
         "reason": "Only in the unchosen Chord decision sketch (.impeccable/mocks, gitignored); Bhanu chose Blotter"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-09T07:42:38.517Z",
+        "reason": "Owner asked to restyle Accord like beacons.ai (2026-12-09), whose signature is a rose-to-violet gradient on accent words in headings; limited to .text-gradient spans"
       }
     ]
   }

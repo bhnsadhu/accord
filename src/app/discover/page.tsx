@@ -55,6 +55,7 @@ export default function DiscoverPage({ searchParams }: PageProps<"/discover">) {
   return (
     <PageShell className="archive-page">
       <PageTitle>Discover</PageTitle>
+      <p className="page-intro">Search every fragrance by name, brand, note or family.</p>
       <nav className="reference-wayfinding archive-learning-links" aria-label="Explore fragrance knowledge"><Link href="/brands">Browse houses</Link><Link href="/notes">Browse notes</Link><Link href="/perfumers">Perfumers</Link><Link href="/learn">Fragrance guide</Link></nav>
       <Suspense fallback={<ResultsSkeleton />}>
         <Results searchParams={searchParams} />
@@ -134,7 +135,7 @@ async function Results({ searchParams }: { searchParams: Promise<Raw> }) {
       </aside>
 
       <section aria-label="Results" className="archive-main min-w-0">
-        <form action="/discover" role="search" className="archive-search flex h-[56px] items-center gap-3 bg-paper px-4 shadow-[var(--shadow-paper)]" style={{ borderRadius: 4 }}>
+        <form action="/discover" role="search" className="archive-search flex h-[56px] items-center gap-3 bg-paper px-4 shadow-[var(--shadow-paper)]" style={{ borderRadius: 999 }}>
           <SearchIcon className="shrink-0 text-ink-2" />
           <input
             type="search"
@@ -158,7 +159,7 @@ async function Results({ searchParams }: { searchParams: Promise<Raw> }) {
               key={`${a.clear}-${a.value ?? ""}`}
               href={href(raw, { [a.clear]: a.value ? many(raw[a.clear]).filter(v => v !== a.value) : undefined })}
               className="flex items-center gap-1.5 bg-paper py-1 pl-3 pr-2 text-sm shadow-[var(--shadow-paper)] hover:text-ink"
-              style={{ borderRadius: 2 }}
+              style={{ borderRadius: 999 }}
               aria-label={`Remove filter: ${a.label}`}
             >
               {a.label} <CloseIcon width={14} height={14} className="text-ink-3" />
@@ -177,7 +178,7 @@ async function Results({ searchParams }: { searchParams: Promise<Raw> }) {
         </div>
 
         {result.items.length === 0 ? (
-          <div className="archive-empty mt-10 bg-paper p-8" style={{ borderRadius: 4 }}>
+          <div className="archive-empty mt-10 bg-paper p-8" style={{ borderRadius: 24 }}>
             <p className="text-lg font-medium">{result.total > 0 ? "This page is past the last result." : "No fragrance matches all of that."}</p>
             <p className="mt-2 text-ink-2">Try the fragrance or brand name, or relax a note filter. Requested concentrations stay exact.</p>
             <div className="archive-empty-actions">{result.total > 0 && <Link href={href(raw, { page: "1" })}>Back to the first page</Link>}{active.length > 0 && <Link href={params.q ? `/discover?q=${encodeURIComponent(params.q)}` : "/discover"}>Clear filters</Link>}<Link href="/notes">Explore by note</Link></div>
@@ -245,7 +246,7 @@ function FilterSelect({ label, name, value, options }: { label: string; name: st
         name={name}
         defaultValue={value ?? ""}
         className="h-10 w-full appearance-none bg-paper pl-3 pr-9 text-[15px] font-normal shadow-[var(--shadow-paper)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        style={{ borderRadius: 4 }}
+        style={{ borderRadius: 999 }}
       >
         <option value="">Any</option>
         {options.map(([v, l]) => (

@@ -59,7 +59,7 @@ export function CollectionView() {
           Save a fragrance to start your collection.
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
-          <Link href="/discover" className="inline-flex h-12 items-center gap-2 bg-ink px-5 font-medium text-paper hover:bg-ink-2" style={{ borderRadius: 4 }}>
+          <Link href="/discover" className="inline-flex h-12 items-center gap-2 bg-ink px-5 font-medium text-paper hover:bg-ink-2" style={{ borderRadius: 999 }}>
             Browse fragrances <ArrowIcon />
           </Link>
           <Link href="/profile" className="inline-flex h-12 items-center px-2 font-medium underline">
@@ -117,7 +117,7 @@ export function CollectionView() {
           <p className="mt-4 text-ink-2">Own or rate a few more to see a pattern.</p>
         ) : (
           <>
-            <div className="mt-5 flex h-3 overflow-hidden" style={{ borderRadius: 2 }} aria-hidden>
+            <div className="mt-5 flex h-3 overflow-hidden" style={{ borderRadius: 999 }} aria-hidden>
               {profile.families.map((w) => (
                 <span key={w.name} style={{ width: `${w.share * 100}%`, background: hueFor(w.name) } as CSSProperties} />
               ))}

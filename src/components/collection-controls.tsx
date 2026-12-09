@@ -30,7 +30,7 @@ export function CollectionControls({ productId }: { productId: string }) {
     <div className={`grid gap-5 ${ready ? "" : "pointer-events-none opacity-60"}`} aria-busy={!ready}>
       <fieldset>
         <legend className="text-[13px] text-ink-3">In your collection</legend>
-        <div className="mt-2 inline-flex bg-bench-deep p-1" style={{ borderRadius: 6 }}>
+        <div className="mt-2 inline-flex bg-bench-deep p-1" style={{ borderRadius: 999 }}>
           {SHELVES.map((s) => {
             const on = entry?.shelf === s.value;
             return (
@@ -40,7 +40,7 @@ export function CollectionControls({ productId }: { productId: string }) {
                 aria-pressed={on}
                 onClick={() => (on ? removeEntry(productId) : update({ shelf: s.value }))}
                 className="h-10 px-4 text-[15px] text-ink-2 transition-[background-color,color,box-shadow] duration-300 hover:text-ink aria-pressed:bg-paper aria-pressed:font-medium aria-pressed:text-ink aria-pressed:shadow-[var(--shadow-paper)]"
-                style={{ borderRadius: 4 }}
+                style={{ borderRadius: 999 }}
               >
                 {s.label}
               </button>

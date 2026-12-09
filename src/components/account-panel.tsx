@@ -107,7 +107,7 @@ export function AccountPanel() {
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             className="h-11 bg-paper px-3 shadow-[var(--shadow-paper)] outline-none focus-visible:outline-2 focus-visible:outline-focus"
-            style={{ borderRadius: 4 }}
+            style={{ borderRadius: 999 }}
             autoComplete="off"
           />
         </label>
@@ -116,7 +116,7 @@ export function AccountPanel() {
           disabled={confirm !== "delete" || pending}
           onClick={deleteAccount}
           className="mt-4 h-11 bg-alert px-5 font-medium text-paper disabled:opacity-40"
-          style={{ borderRadius: 4 }}
+          style={{ borderRadius: 999 }}
         >
           {pending ? "Deleting…" : "Delete my account"}
         </button>

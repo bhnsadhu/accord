@@ -108,7 +108,7 @@ export function Scanner() {
   if (!status.enabled) {
     return (
       <section className="mt-10 max-w-xl">
-        <div className="bg-paper p-6 shadow-[var(--shadow-paper)] sm:p-8" style={{ borderRadius: 4 }}>
+        <div className="bg-paper p-6 shadow-[var(--shadow-paper)] sm:p-8" style={{ borderRadius: 24 }}>
           <h2 className="text-2xl font-semibold tracking-[-0.02em]">Scanning is temporarily unavailable.</h2>
           <p className="mt-3 leading-relaxed text-ink-2">
             Please try again later. You can still find a fragrance by its name or brand.
@@ -129,7 +129,7 @@ export function Scanner() {
       <div>
         <label
           className={`scan-upload relative flex aspect-[4/5] max-h-[520px] cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden bg-paper/60 text-center ${busy ? "pointer-events-none" : ""}`}
-          style={{ borderRadius: 4 }}
+          style={{ borderRadius: 24 }}
           data-busy={busy}
         >
           {preview ? (
@@ -182,7 +182,7 @@ export function Scanner() {
           </div>
         )}
         {phase.kind === "problem" && (
-          <div className="bg-paper p-6 shadow-[var(--shadow-paper)]" style={{ borderRadius: 4 }} role="alert">
+          <div className="bg-paper p-6 shadow-[var(--shadow-paper)]" style={{ borderRadius: 24 }} role="alert">
             <p className="text-xl font-semibold"><ScentLensText>{phase.title}</ScentLensText></p>
             <p className="mt-2 text-ink-2"><ScentLensText>{phase.detail}</ScentLensText></p>
             <div className="mt-5 flex gap-5">
@@ -270,7 +270,7 @@ function Result({ data, onAgain }: { data: Done; onAgain: () => void }) {
             : `Estimated confidence ${result.confidence.toFixed(2)}: a calibrated estimate from 101 test photos, not a guarantee.`}{" "}
           A flanker missing from the catalog can be named as its closest sibling.
         </p>
-        <div className="mt-6 bg-paper p-5 shadow-[var(--shadow-paper)]" style={{ borderRadius: 4 }}>
+        <div className="mt-6 bg-paper p-5 shadow-[var(--shadow-paper)]" style={{ borderRadius: 24 }}>
           <CollectionControls productId={answer.productId} />
         </div>
         <div className="mt-6 flex flex-wrap gap-5">

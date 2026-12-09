@@ -50,7 +50,7 @@ export function Recommendations() {
   }
   if (state.status === "error") {
     return (
-      <div className="mt-8 bg-paper p-8" style={{ borderRadius: 4 }}>
+      <div className="mt-8 bg-paper p-8" style={{ borderRadius: 24 }}>
         <p className="text-lg font-medium">Recommendations didn&rsquo;t load.</p>
         <button type="button" onClick={() => setAttempt((a) => a + 1)} className="mt-3 underline">
           Try again
@@ -67,7 +67,7 @@ export function Recommendations() {
           <p className="max-w-[36em] text-lg leading-relaxed text-ink-2">
             Explore fragrance families, or add favourites for personal picks.
           </p>
-          <Link href="/profile" className="inline-flex h-[52px] shrink-0 items-center gap-2 bg-ink px-6 font-medium text-paper hover:bg-ink-2" style={{ borderRadius: 4 }}>
+          <Link href="/profile" className="inline-flex h-[52px] shrink-0 items-center gap-2 bg-ink px-6 font-medium text-paper hover:bg-ink-2" style={{ borderRadius: 999 }}>
             Build your profile <ArrowIcon />
           </Link>
         </div>

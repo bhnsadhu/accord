@@ -72,7 +72,7 @@ export function AuthForm({ mode, github, emailEnabled }: { mode: "sign-in" | "si
           type="submit"
           disabled={pending}
           className="mt-2 h-[52px] bg-ink font-medium text-paper transition-[background-color] hover:bg-ink-2 disabled:opacity-60"
-          style={{ borderRadius: 4 }}
+          style={{ borderRadius: 999 }}
         >
           {pending ? "One moment…" : signUp ? "Create account" : "Sign in"}
         </button>
@@ -84,7 +84,7 @@ export function AuthForm({ mode, github, emailEnabled }: { mode: "sign-in" | "si
           type="button"
           onClick={() => authClient.signIn.social({ provider: "github", callbackURL: "/collection" })}
           className="mt-3 h-[52px] w-full border border-ink font-medium hover:bg-paper"
-          style={{ borderRadius: 4 }}
+          style={{ borderRadius: 999 }}
         >
           Continue with GitHub
         </button>
@@ -107,7 +107,7 @@ export function Field({ label, hint, ...input }: { label: string; hint?: string 
         {...input}
         aria-describedby={hint ? `${input.name}-hint` : undefined}
         className="h-12 bg-paper px-3.5 text-[17px] font-normal shadow-[var(--shadow-paper)] outline-none focus-visible:outline-2 focus-visible:outline-focus"
-        style={{ borderRadius: 4 }}
+        style={{ borderRadius: 999 }}
       />
       {hint && <span id={`${input.name}-hint`} className="text-sm font-normal text-ink-3">{hint}</span>}
     </label>

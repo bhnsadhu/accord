@@ -129,7 +129,7 @@ Accord helps people know a bottle, find their next fragrance, and understand the
 
 ## Color and type
 
-The neutral tokens above match [globals.css](src/app/globals.css). Ink is the primary text and action color; ink-2 carries secondary copy; ink-3 carries readable labels and metadata. Paper is a slightly warm white against the cooler bench. Bench-deep defines recessed controls; rule separates dense component content; section-rule marks larger page boundaries. Focus blue is reserved for keyboard outlines; alert red carries errors, destructive actions, and avoided-note state.
+The neutral tokens above match [theme.css](src/app/theme.css). Ink is the primary text and action color; ink-2 carries secondary copy; ink-3 carries readable labels and metadata. Paper is a slightly warm white against the cooler bench. Bench-deep defines recessed controls; rule separates dense component content; section-rule marks larger page boundaries. Focus blue is reserved for keyboard outlines; alert red carries errors, destructive actions, and avoided-note state.
 
 The fourteen family hues come from [hues.ts](src/lib/hues.ts). A hue always names the same Edwards accord family across strips, family labels, filters, and collection summaries. Unparsed families use the neutral unstained fallback. Do not recolor a family to indicate selection, success, rank, or fashion. Material gradients may mix the base hue with white to depict absorption, without changing its meaning.
 
@@ -228,6 +228,6 @@ Supporting motion explains state: note and family disclosures open in place, arc
 
 ## Maintenance and verification
 
-Use this document for the current direction, [globals.css](src/app/globals.css) for implemented style values, [hues.ts](src/lib/hues.ts) for the family mapping, and source components for interaction behavior. Earlier .impeccable design snapshots describe the previous treatment and are not the authority for the new reference direction.
+Use this document for the current direction, [theme.css](src/app/theme.css) for implemented style values, [hues.ts](src/lib/hues.ts) for the family mapping, and source components for interaction behavior. Earlier .impeccable design snapshots describe the previous treatment and are not the authority for the new reference direction.
 
 Review Home and Discover in a real browser at desktop and phone sizes. Verify real search/filter URLs, result counts, no-results recovery, preview selection, comparison, direct detail links, mobile disclosure/inline preview, keyboard focus, and reduced motion. Check other routes for regressions when changing shared paper styles. The owner authorized requested changes to be pushed and deployed after checks on 2026-10-30, without a separate preview approval. Preserve the current strip-and-silver direction; a later request to hold deployment overrides this standing preference.

@@ -1,6 +1,6 @@
 # Design
 
-The current design system is recorded in [DESIGN.md](../DESIGN.md). Its neutral tokens match [globals.css](../src/app/globals.css); accord colors come from the fixed [family hue mapping](../src/lib/hues.ts).
+The current design system is recorded in [DESIGN.md](../DESIGN.md). Its neutral tokens match [theme.css](../src/app/theme.css); accord colors come from the fixed [family hue mapping](../src/lib/hues.ts).
 
 ## Approved direction
 

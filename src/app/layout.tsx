@@ -9,7 +9,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { Toaster } from "@/components/toaster";
 import { AccordProvider } from "@/lib/store";
 import { accountsEnabled } from "@/lib/availability";
-import "./globals.css";
+import "./theme.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 const onest = Onest({ variable: "--font-onest", subsets: ["latin", "latin-ext"] });

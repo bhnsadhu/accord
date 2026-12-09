@@ -25,7 +25,7 @@
         "rule": "gradient-text",
         "value": "*",
         "files": [
-          "src/app/globals.css"
+          "src/app/theme.css"
         ],
         "createdAt": "2026-12-09T07:42:38.517Z",
         "reason": "Owner asked to restyle Accord like beacons.ai (2026-12-09), whose signature is a rose-to-violet gradient on accent words in headings; limited to .text-gradient spans"

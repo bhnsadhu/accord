@@ -78,7 +78,7 @@ export function AuthForm({ mode, github, emailEnabled }: { mode: "sign-in" | "si
         </button>
       </form>
       {!signUp && emailEnabled && <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-[15px]"><Link href="/forgot-password">Forgot password?</Link><Link href="/verify-email">Verify your email</Link></div>}
-      {signUp && <p className="mt-4 text-sm text-ink-3">{emailEnabled && "We’ll email a link to verify your address. "}<Link href="/privacy" className="text-ink">How Accord uses your data</Link></p>}
+      {signUp && <p className="mt-4 text-sm text-ink-3">{emailEnabled && "We’ll email a link to verify your address. "}<Link href="/privacy" className="text-link">How Accord uses your data</Link></p>}
       {github && (
         <button
           type="button"

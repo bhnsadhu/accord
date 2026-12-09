@@ -3,7 +3,7 @@
 ## 2026-12-09: brighter theme and a homepage that gets to the point
 
 - Owner asked for a look like beacons.ai, adapted to Accord, and a site that says plainly what it does.
-- Theme: Onest for headings, Inter for text, soft lavender-grey page, white rounded cards, black pill buttons and fields, a rose-to-violet accent on a few heading words, and a floating pill navigation. Family hues are unchanged. New mark: three overlapping circles (notes blending into an accord).
+- Theme: Onest for headings, Inter for text, warm ivory page, white rounded cards, dark pill buttons and fields, an amber-to-rose accent on a few heading words (colors chosen for Accord; only the layout and presentation follow Beacons), and a floating pill navigation. Family hues are unchanged. New mark: three overlapping circles (notes blending into an accord).
 - Homepage now has five parts: hero with search and scan ("Find your next fragrance."), a real Santal 33 card with its notes and closest match, How it works in three steps, six classic bottles, family chips, and one call to build a taste profile. The note and family explorers were removed.
 - Navigation: Discover, For you, Collection, Scan; Houses stays reachable from Discover. "Your taste" became "Get picks".
 - Checks: typecheck, lint, 124 unit tests, production build, and the home, journeys, mobile, strip, smooth scroll and a11y e2e specs.

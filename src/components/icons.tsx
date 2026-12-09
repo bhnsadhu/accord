@@ -94,9 +94,9 @@ export function ArrowIcon(props: SVGProps<SVGSVGElement>) {
 export function AccordMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" {...props}>
-      <circle cx="9" cy="9.5" r="7.5" fill="#ee4985" />
-      <circle cx="17" cy="9.5" r="7.5" fill="#7966f8" style={{ mixBlendMode: "multiply" }} />
-      <circle cx="13" cy="17" r="7.5" fill="#ffb37a" style={{ mixBlendMode: "multiply" }} />
+      <circle cx="9" cy="9.5" r="7.5" fill="#e0954a" />
+      <circle cx="17" cy="9.5" r="7.5" fill="#a8326e" style={{ mixBlendMode: "multiply" }} />
+      <circle cx="13" cy="17" r="7.5" fill="#f3c98b" style={{ mixBlendMode: "multiply" }} />
     </svg>
   );
 }

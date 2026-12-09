@@ -21,7 +21,7 @@ Read `docs/PROGRESS.md` first for current state and next actions.
 - Design: final colors/fonts/logo/layouts/motion need Bhanu's approval (see docs/DESIGN.md, docs/DECISIONS.md). Scaffolding UI is temporary.
 
 ## Visual theme (approved 2026-12-09)
-Bright and direct, after beacons.ai but Accord's own: Onest headings, Inter text, Geist Mono for numbers; lavender-grey page (`bench`), white rounded cards, black pill buttons and fields, floating pill nav, rose-to-violet `.text-gradient` on a few heading words only. One fixed hue per Edwards wheel family (`src/lib/hues.ts`). Light only. Theme layer lives at the end of `src/app/theme.css`. Homepage: hero search, How it works, classics, families, one call to action. Unconfirmed scan candidates still never look confirmed.
+Bright and direct, after beacons.ai but Accord's own: Onest headings, Inter text, Geist Mono for numbers; warm ivory page (`bench`), white rounded cards, dark pill buttons and fields, floating pill nav, amber-to-rose `.text-gradient` on a few heading words only. Layout follows Beacons; colors are Accord's own. One fixed hue per Edwards wheel family (`src/lib/hues.ts`). Light only. Theme layer lives at the end of `src/app/theme.css`. Homepage: hero search, How it works, classics, families, one call to action. Unconfirmed scan candidates still never look confirmed.
 
 ## Creative direction (approved, high level)
 "What if Linear's product team built the best fragrance discovery platform?" Clarity, precision, speed, restraint, strong hierarchy, high-quality motion, Apple-level craft. Original identity; no copying Linear/Apple; no generic AI-dashboard styling, random glass, gratuitous gradients.

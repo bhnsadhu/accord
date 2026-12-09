@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
       { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=()" },
     ] }, { source: "/images/catalog/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }, { source: "/reset-password", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
+  experimental: {
+    // Vercel restores .next/cache, and Turbopack's saved build state served
+    // stale compiled CSS from @tailwindcss/turbopack twice (2026-12-09).
+    // Compile every production build fresh instead.
+    turbopackFileSystemCacheForBuild: false,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   devIndicators: false,
